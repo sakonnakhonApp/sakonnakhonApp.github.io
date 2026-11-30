@@ -1,0 +1,39 @@
+<html>
+
+<head>
+  <title>การประชุมประจำสัปดาห์ (TMM : Tuesday Morning Meeting) จังหวัดสกลนคร</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Language" content="th">
+  <meta http-equiv="content-Type" content="text/html; charset=window-874">
+  <meta http-equiv="content-Type" content="text/html; charset=tis-620">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!--เปลี่ยนfavicon--->
+    <link rel="shortcut icon"
+    href="https://peakws.github.io/logo-bph.png" />
+  <link rel="apple-touch-icon"
+    href="https://peakws.github.io/logo-bph.png" />
+  <!-- 	end -->
+
+  <link href="	https://cdn.jsdelivr.net/gh/deinspector111/web/pdpa/style.min.css" rel="stylesheet">
+  <!-- LineSeed Fonts -->
+  <link href="https://cdn.jsdelivr.net/gh/maketline/goodday/font/stylesheet.min.css" rel="stylesheet">
+  <!-- <link href="/style.css" rel="stylesheet"> -->
+  <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <!-- ใส่file exec -->
+  <iframe
+    src="https://script.google.com/a/macros/skko.moph.go.th/s/AKfycbyCm3zRPQB0K2NRN-AAQ83mEoWQzn2ObhvPK59PQHAOLyJtv56OGsR2L2b1cBD4R0bauw/exec"
+    height="100%" width="100%" frameborder="0" scrolling="no" align="center">
+  </iframe>
+
+  <!-- หน้าตั้งค่า -->
+
+
+</body>
+
+</html>
