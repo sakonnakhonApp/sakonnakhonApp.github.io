@@ -1,44 +1,77 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>การประชุมประจำสัปดาห์ (TMM : Tuesday Morning Meeting) จังหวัดสกลนคร</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="shortcut icon" href="https://peakws.github.io/logo-bph.png" />
-  <link rel="apple-touch-icon" href="https://peakws.github.io/logo-bph.png" />
-  <link href="https://cdn.jsdelivr.net/gh/deinspector111/web/pdpa/style.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/gh/maketline/goodday/font/stylesheet.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="https://peakws.github.io/logo-bph.png">
+  <link rel="apple-touch-icon" href="https://peakws.github.io/logo-bph.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/maketline/goodday/font/stylesheet.min.css">
   <style>
-    body {
-      font-family: 'line_seed_sans_th', sans-serif;
-      background-color: #f8f9fa;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fff; }
+    body { font-family: 'line_seed_sans_th', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Thai', sans-serif; }
+
+    /* เฟรมระบบ เต็มหน้าจอ (ใช้ fixed เพื่อไม่ให้แถบ address bar บนมือถือทำให้ความสูงเพี้ยน) */
+    #app {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      width: 100%; height: 100%;
+      border: 0; display: block; background: #fff;
     }
-    .card-box {
-      max-width: 520px;
-      width: 100%;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+    /* หน้าจอรอโหลด (ซ่อนเองเมื่อระบบโหลดเสร็จ) */
+    #boot {
+      position: fixed; inset: 0; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background: #fff; color: #475569; font-size: 15px; text-align: center; padding: 0 24px;
+      transition: opacity .25s ease;
     }
+    #boot.done { opacity: 0; pointer-events: none; }
+    #boot .spin {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 4px solid #e2e8f0; border-top-color: #0d6efd;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #boot a { color: #0d6efd; }
   </style>
 </head>
 <body>
-  <div class="card card-box p-4 text-center bg-white">
-    <img src="https://peakws.github.io/logo-bph.png" alt="Logo" width="64" class="mx-auto mb-3">
-    <h4 class="fw-bold mb-2">TMM : Tuesday Morning Meeting</h4>
-    <p class="text-muted mb-4">สำนักงานสาธารณสุขจังหวัดสกลนคร</p>
-    <a
-      href="https://script.google.com/a/macros/skko.moph.go.th/s/AKfycbyCm3zRPQB0K2NRN-AAQ83mEoWQzn2ObhvPK59PQHAOLyJtv56OGsR2L2b1cBD4R0bauw/exec"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-primary btn-lg w-100"
-    >
-      เปิดระบบรายงานผลการประชุม (TMM)
-    </a>
+
+  <div id="boot" role="status" aria-live="polite">
+    <div class="spin" aria-hidden="true"></div>
+    <div>กำลังโหลดระบบติดตามข้อสั่งการ TMM จังหวัดสกลนคร…</div>
+    <noscript>
+      <div>เบราว์เซอร์ปิด JavaScript ไว้ — <a href="https://script.google.com/a/macros/skko.moph.go.th/s/AKfycbyCm3zRPQB0K2NRN-AAQ83mEoWQzn2ObhvPK59PQHAOLyJtv56OGsR2L2b1cBD4R0bauw/exec">เปิดระบบโดยตรง</a></div>
+    </noscript>
   </div>
+
+  <!--
+    ลิงก์ระบบ (Web app URL ของ Apps Script)
+    ถ้าคนที่ยังไม่ได้ล็อกอิน Google เปิดไม่ขึ้น ให้ลองเปลี่ยนเป็นแบบสั้น (ตัด /a/macros/skko.moph.go.th ออก):
+    https://script.google.com/macros/s/AKfycbyCm3zRPQB0K2NRN-AAQ83mEoWQzn2ObhvPK59PQHAOLyJtv56OGsR2L2b1cBD4R0bauw/exec
+  -->
+  <iframe id="app"
+          title="ระบบติดตามความก้าวหน้าข้อสั่งการ การประชุม TMM จังหวัดสกลนคร"
+          src="https://script.google.com/a/macros/skko.moph.go.th/s/AKfycbyCm3zRPQB0K2NRN-AAQ83mEoWQzn2ObhvPK59PQHAOLyJtv56OGsR2L2b1cBD4R0bauw/exec"
+          allow="clipboard-write; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+  <script>
+    (function () {
+      var boot = document.getElementById('boot');
+      var frame = document.getElementById('app');
+      var hidden = false;
+      function hideBoot() {
+        if (hidden) return;
+        hidden = true;
+        boot.classList.add('done');
+        setTimeout(function () { boot.style.display = 'none'; }, 300);
+      }
+      // รอสักครู่หลังเฟรมโหลด เพื่อให้หน้าแอปใน Apps Script วาดเสร็จก่อนค่อยซ่อนหน้ารอโหลด
+      frame.addEventListener('load', function () { setTimeout(hideBoot, 700); });
+      // กันกรณี event load ไม่ถูกยิง
+      setTimeout(hideBoot, 12000);
+    })();
+  </script>
 </body>
 </html>
