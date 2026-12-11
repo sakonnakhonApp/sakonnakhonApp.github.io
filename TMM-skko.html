@@ -52,7 +52,6 @@
   -->
   <iframe id="app"
           title="ระบบติดตามความก้าวหน้าข้อสั่งการ การประชุม TMM จังหวัดสกลนคร"
-          src="https://script.google.com/a/macros/skko.moph.go.th/s/AKfycbyCm3zRPQB0K2NRN-AAQ83mEoWQzn2ObhvPK59PQHAOLyJtv56OGsR2L2b1cBD4R0bauw/exec"
           allow="clipboard-write; fullscreen"
           referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
@@ -60,6 +59,18 @@
     (function () {
       var boot = document.getElementById('boot');
       var frame = document.getElementById('app');
+      // ที่อยู่ของ Web app (Apps Script) — แก้ที่นี่ที่เดียว
+      var APP_URL = 'https://script.google.com/a/macros/skko.moph.go.th/s/AKfycbyCm3zRPQB0K2NRN-AAQ83mEoWQzn2ObhvPK59PQHAOLyJtv56OGsR2L2b1cBD4R0bauw/exec';
+      // ส่งต่อพารามิเตอร์ลิงก์เช็คชื่อ (?checkin=<รหัสการประชุม>&t=<โทเคน>) เข้าไปในเฟรม — ส่งต่อเฉพาะสองตัวนี้ และตรวจรูปแบบก่อนเสมอ
+      var q = [];
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        ['checkin', 't'].forEach(function (k) {
+          var v = sp.get(k);
+          if (v && /^[A-Za-z0-9_-]{1,60}$/.test(v)) q.push(k + '=' + encodeURIComponent(v));
+        });
+      } catch (e) { /* เบราว์เซอร์เก่า: ไม่ส่งต่อพารามิเตอร์ */ }
+      frame.src = APP_URL + (q.length ? '?' + q.join('&') : '');
       var hidden = false;
       function hideBoot() {
         if (hidden) return;
